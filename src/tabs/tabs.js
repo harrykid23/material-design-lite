@@ -157,7 +157,8 @@
       }
 
       tab.addEventListener('click', function(e) {
-        if (tab.getAttribute('href').charAt(0) === '#') {
+        var tabHref = tab.getAttribute('href');
+        if (typeof tabHref === 'string' && tabHref.charAt(0) === '#') {
           e.preventDefault();
           ctx.setTab(tab);
         }
