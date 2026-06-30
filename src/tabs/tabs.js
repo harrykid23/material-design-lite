@@ -118,7 +118,8 @@
    */
   MaterialTabs.prototype.setTab = function(tab) {
     tab = (typeof tab === 'number') ? this.tabs_[tab] : tab;
-    if (tab && tab.getAttribute('href').charAt(0) === '#') {
+    var tabHref = tab && tab.getAttribute('href');
+    if (typeof tabHref === 'string' && tabHref.charAt(0) === '#') {
       var href = tab.href.split('#')[1];
       var panel = this.element_.querySelector('#' + href);
       this.resetTabState_();

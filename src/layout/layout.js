@@ -550,6 +550,10 @@
      * Auxiliary method to programmatically select a tab in the UI.
      */
     function selectTab() {
+      var tabHref = tab.getAttribute('href');
+      if (typeof tabHref !== 'string' || tabHref.charAt(0) !== '#') {
+        return;
+      }
       var href = tab.href.split('#')[1];
       var panel = layout.content_.querySelector('#' + href);
       layout.resetTabState_(tabs);
@@ -572,7 +576,8 @@
     if (!layout.tabBar_.classList.contains(
       layout.CssClasses_.TAB_MANUAL_SWITCH)) {
       tab.addEventListener('click', function(e) {
-        if (tab.getAttribute('href').charAt(0) === '#') {
+        var tabHref = tab.getAttribute('href');
+        if (typeof tabHref === 'string' && tabHref.charAt(0) === '#') {
           e.preventDefault();
           selectTab();
         }
